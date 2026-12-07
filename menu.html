@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa Brasa | Menú</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:#0F0D0B;color:#EDE6DA}
+a{color:inherit;text-decoration:none}
+.container{max-width:1180px;margin:0 auto;padding:0 22px}
+/* MODAL BIENVENIDA */
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);z-index:100;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal-card{background:#1A1713;border:1px solid #3A332A;border-radius:28px;padding:40px 32px;max-width:480px;width:100%;text-align:center}
+.modal-card h1{font-family:'Playfair Display',serif;font-size:42px;line-height:1}
+.modal-card h1 span{color:#C9A86A}
+.modal-card p{color:#A99E8E;margin:14px 0 22px}
+.modal-card input{width:100%;padding:16px;border-radius:14px;border:1px solid #3A332A;background:#0F0D0B;color:#fff;font-size:16px;text-align:center;outline:none}
+.modal-card button{width:100%;margin-top:14px;background:#C9A86A;color:#111;border:none;padding:16px;border-radius:14px;font-weight:700;font-size:16px;cursor:pointer}
+.small{font-size:12px;color:#777;margin-top:12px}
+/* HEADER */
+header{position:sticky;top:0;z-index:10;background:rgba(15,13,11,.95);backdrop-filter:blur(10px);border-bottom:1px solid #2A251F}
+nav{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{font-family:'Playfair Display',serif;font-size:26px}
+.logo span{color:#C9A86A}
+.user-pill{background:#2A251F;border:1px solid #3A332A;padding:8px 14px;border-radius:999px;font-size:14px}
+.user-pill b{color:#C9A86A}
+/* HERO */
+.hero{padding:54px 0 30px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.hero h2{font-family:'Playfair Display',serif;font-size:clamp(38px,6vw,62px);line-height:.95}
+.hero h2 em{color:#C9A86A;font-style:italic}
+.hero p{color:#CFC6B8;margin:16px 0 20px;max-width:520px}
+.hero img{width:100%;height:340px;object-fit:cover;border-radius:24px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.filters button{background:#1A1713;border:1px solid #2A251F;color:#EDE6DA;padding:10px 16px;border-radius:999px;cursor:pointer;font-size:14px}
+.filters button.active{background:#C9A86A;color:#111;font-weight:700}
+.badge-saludo{display:inline-block;background:#C9A86A;color:#111;padding:7px 14px;border-radius:999px;font-weight:700;font-size:13px}
+/* MENU */
+section{padding:36px 0 70px}
+.cat-title{display:flex;justify-content:space-between;align-items:end;margin:42px 0 20px}
+.cat-title h3{font-family:'Playfair Display',serif;font-size:32px}
+.cat-title span{color:#A99E8E;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#1A1713;border:1px solid #2A251F;border-radius:22px;overflow:hidden;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#C9A86A}
+.card img{width:100%;height:210px;object-fit:cover}
+.card-body{padding:20px}
+.top-row{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.top-row h4{font-size:18px;line-height:1.2}
+.price{color:#C9A86A;font-weight:800;white-space:nowrap}
+.desc{color:#A99E8E;font-size:14px;margin:10px 0 14px;min-height:62px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tag{background:#2A251F;border:1px solid #3A332A;padding:4px 9px;border-radius:999px;font-size:11px}
+.kcal{background:#0F0D0B;border:1px solid #C9A86A;color:#C9A86A;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.btn-add{width:100%;background:#fff;color:#111;border:none;padding:12px;border-radius:12px;font-weight:700;cursor:pointer;margin-top:4px}
+.btn-add:hover{background:#C9A86A}
+.personal-msg{background:#1A1713;border:1px dashed #C9A86A;border-radius:16px;padding:16px;margin-top:26px;text-align:center;color:#CFC6B8}
+.personal-msg b{color:#C9A86A}
+/* CARRITO */
+#carrito{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#C9A86A;color:#111;padding:14px 20px;border-radius:999px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.5);display:none;cursor:pointer;z-index:50}
+footer{padding:30px 0 60px;text-align:center;color:#A99E8E;font-size:14px;border-top:1px solid #2A251F}
+@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}.hero{grid-template-columns:1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.modal-card{padding:28px 20px}}
+</style>
+</head>
+<body>
+
+<!-- PANTALLA DE BIENVENIDA -->
+<div id="modal">
+  <div class="modal-card">
+    <div style="font-size:12px;letter-spacing:.25em;color:#C9A86A">★ BIENVENIDO A ★</div>
+    <h1>CASA <span>BRASA</span></h1>
+    <p>Cocina mexicana contemporánea al carbón.<br>Para atenderte mejor, ¿cómo te llamas?</p>
+    <input id="inputNombre" type="text" placeholder="Ej: Josué, María, Carlos..." maxlength="20" onkeydown="if(event.key==='Enter') entrar()">
+    <button onclick="entrar()">Entrar al Menú →</button>
+    <div class="small">Tu nombre solo se usa para personalizar tu experiencia en esta visita.</div>
+  </div>
+</div>
+
+<header><div class="container"><nav>
+  <div class="logo">CASA <span>BRASA</span></div>
+  <div class="user-pill">👋 Hola, <b id="nombreNav">Invitado</b></div>
+</nav></div></header>
+
+<main class="container">
+  <div class="hero">
+    <div>
+      <span class="badge-saludo" id="saludoHero">✨ Bienvenido a Casa Brasa</span>
+      <h2 style="margin-top:14px">Hola <em id="nombreHero">amigo</em>,<br>¿qué se te antoja hoy?</h2>
+      <p id="textoHero">Tenemos 12 platillos hechos al carbón para ti. Cada uno con su descripción completa y calorías para que elijas a gusto.</p>
+      <div class="filters">
+        <button class="active" onclick="filtrar('todos',this)">Todos</button>
+        <button onclick="filtrar('entrada',this)">Entradas</button>
+        <button onclick="filtrar('fuerte',this)">Platos Fuertes</button>
+        <button onclick="filtrar('taco',this)">Tacos</button>
+        <button onclick="filtrar('postre',this)">Postres</button>
+        <button onclick="filtrar('bebida',this)">Bebidas</button>
+      </div>
+    </div>
+    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?q=80&w=1200&auto=format&fit=crop" alt="Restaurante">
+  </div>
+
+  <!-- ENTRADAS -->
+  <div class="cat-title" data-cat="entrada"><h3>Entradas</h3><span id="msgEntrada">Para empezar bien</span></div>
+  <div class="grid">
+    <div class="card" data-cat="entrada">
+      <img src="https://images.unsplash.com/photo-1541014741259-de529411b96a?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-body"><div class="top-row"><h4>Guacamole al Molcajete</h4><span class="price">$165</span></div>
+      <p class="desc">Aguacate Hass machacado al momento, jitomate, cebolla morada, chile serrano, cilantro y limón. Se sirve con totopos de maíz azul y chapulines tostados.</p>
+      <div class="tags"><span class="tag">🥑 Vegetariano</span><span class="tag">🌶️ Medio picante</span><span class="tag">Sin gluten</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="kcal">🔥 320 kcal</span><span style="font-size:12px;color:#A99E8E">Para compartir • 10 min</span></div>
+      <button class="btn-add" onclick="agregar('Guacamole al Molcajete',165)">+ Agregar al pedido</button></div>
+    </div>
+    <div class="card" data-cat="entrada">
+      <img src="https://images.unsplash.com/photo-1552332386-f8dd00dc2f85?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-body"><div class="top-row"><h4>Pulpo a las Brasas</h4><span class="price">$385</span></div>
+      <p class="desc">Tentáculo de pulpo asado al carbón, salsa de chile morita, puré de camote, aceite de ajo y papas cambray crocantes. Ahumado al momento.</p>
+      <div class="tags"><span class="tag">🔥 Al carbón</span><span class="tag">⭐ El favorito</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="kcal">🔥 410 kcal</span><span style="font-size:12px;color:#A99E8E">180g • 12 min</span></div>
+      <button class="btn-add" onclick="agregar('Pulpo a las Brasas',385)">+ Agregar al pedido</button></div>
+    </div>
+    <div class="card" data-cat="entrada">
+      <img src="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-body"><div class="top-row"><h4>Queso Fundido con Chorizo</h4><span class="price">$195</span></div>
+      <p class="desc">Queso Oaxaca y Chihuahua fundidos, chorizo de la casa, rajas de chile poblano y tortillas de harina hechas a mano. Ideal para compartir.</p>
+      <div class="tags"><span class="tag">🧀 Con queso</span><span class="tag">Para compartir</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="kcal">🔥 480 kcal</span><span style="font-size:12px;color:#A99E8E">250g • 8 min</span></div>
+      <button class="btn-add" onclick="agregar('Queso Fundido',195)">+ Agregar al pedido</button></div>
+    </div>
+  </div>
+
+  <!-- TACOS -->
+  <div class="cat-title" data-cat="taco"><h3>Tacos</h3><span>Tortilla hecha a mano</span></div>
+  <div class="grid">
+    <div class="card" data-cat="taco">
+      <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-body"><div class="top-row"><h4>Taco de Rib-Eye</h4><span class="price">$295</span></div>
+      <p class="desc">Rib-Eye al carbón en tortilla azul, cebolla caramelizada, salsa verde tatemada, aguacate y cilantro. 2 piezas por orden.</p>
+      <div class="tags"><span class="tag">🥩 Res</span><span class="tag">⭐ Más vendido</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="kcal">🔥 520 kcal</span><span style="font-size:12px;color:#A99E8E">2 piezas • 10 min</span></div>
+      <button class="btn-add" onclick="agregar('Taco de Rib-Eye',295)">+ Agregar al pedido</button></div>
+    </div>
+    <div class="card" data-cat="taco">
+      <img src="https://images.unsplash.com/photo-1551504734-5ee1c4a1479b?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-body"><div class="top-row"><h4>Taco de Camarón Baja</h4><span class="price">$245</span></div>
+      <p class="desc">Camarón capeado crujiente, col morada, salsa chipotle cremosa, mango y limón. Tortilla de maíz amarillo.</p>
+      <div class="tags"><span class="tag">🦐 Mariscos</span><span class="tag">Crocante</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="kcal">🔥 440 kcal</span><span style="font-size:12px;color:#A99E8E">2 piezas • 9 min</span></div>
+      <button class="btn-add" onclick="agregar('Taco de Camarón',245)">+ Agregar al pedido</button></div>
+    </div>
+    <div class="card" data-cat="taco">
+      <img src="https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-body"><div class="top-row"><h4>Taco de Birria con Consomé</h4><span class="price">$225</span></div>
+      <p class="desc">Birria de res cocida 8 horas, queso fundido, cebolla y cilantro. Se sirve con consomé de birria para sumergir. 3 piezas.</p>
+      <div class="tags"><span class="tag">🥩 Res</span><span class="tag">Con consomé</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="kcal">🔥 610 kcal</span><span style="font-size:12px;color:#A99E8E">3 piezas • 11 min</span></div>
+      <button class="btn-add" onclick="agregar('Taco de Birria',225)">+ Agregar al pedido</button></div>
+    </div>
+  </div>
+
+  <!-- FUERTES -->
+  <div class="cat-title" data-cat="fuerte"><h3>Platos Fuertes</h3><span id="msgFuerte">Los consentidos de la casa</span></div>
+  <div class="grid">
+    <div class="card" data-cat="fuerte">
+      <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-body"><div class="top-row"><h4>Costilla 12 Horas</h4><span class="price">$495</span></div>
+      <p class="desc">Costilla de res cocida 12 horas a fuego lento, glaseado de piloncillo y chile ancho, ensalada de nopal y puré de papa al romero.</p>
+      <div class="tags"><span class="tag">🔥 12 hrs cocción</span><span class="tag">⭐ Chef recomienda</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="kcal">🔥 780 kcal</span><span style="font-size:12px;color:#A99E8E">350g • 15 min</span></div>
+      <button class="btn-add" onclick="agregar('Costilla 12 Horas',495)">+ Agregar al pedido</button></div>
+    </div>
+    <div class="card" data-cat="fuerte">
+      <img src="https://images.unsplash.com/photo-1598866594230-a7c12756260f?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-body"><div class="top-row"><h4>Pollo al Pastor</h4><span class="price">$285</span></div>
+      <p class="desc">Pechuga de pollo marinada en achiote y chile guajillo, piña asada, arroz rojo, frijoles de la olla y tortillas de maíz.</p>
+      <div class="tags"><span class="tag">🍗 Pollo</span><span class="tag">Sin gluten</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="kcal">🔥 560 kcal</span><span style="font-size:12px;color:#A99E8E">300g • 13 min</span></div>
+      <button class="btn-add" onclick="agregar('Pollo al Pastor',285)">+ Agregar al pedido</button></div>
+    </div>
+    <div class="card" data-cat="fuerte">
+      <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-body"><div class="top-row"><h4>Salmón a la Mantequilla de Ajo</h4><span class="price">$425</span></div>
+      <p class="desc">Filete de salmón a la plancha, mantequilla de ajo y limón, espárragos asados y puré de coliflor. Ligero y fresco.</p>
+      <div class="tags"><span class="tag">🐟 Pescado</span><span class="tag">💚 Saludable</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="kcal">🔥 490 kcal</span><span style="font-size:12px;color:#A99E8E">220g • 14 min</span></div>
+      <button class="btn-add" onclick="agregar('Salmón al Ajo',425)">+ Agregar al pedido</button></div>
+    </div>
+  </div>
+
+  <!-- POSTRES -->
+  <div class="cat-title" data-cat="postre"><h3>Postres</h3><span>El cierre perfecto</span></div>
+  <div class="grid">
+    <div class="card" data-cat="postre">
+      <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-body"><div class="top-row"><h4>Flan de Cajeta</h4><span class="price">$140</span></div>
+      <p class="desc">Flan cremoso de cajeta quemada, helado de vainilla, sal de mar y nuez garapiñada. Receta de la abuela.</p>
+      <div class="tags"><span class="tag">🍮 Clásico</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="kcal">🔥 380 kcal</span><span style="font-size:12px;color:#A99E8E">150g • 5 min</span></div>
+      <button class="btn-add" onclick="agregar('Flan de Cajeta',140)">+ Agregar al pedido</button></div>
+    </div>
+    <div class="card" data-cat="postre">
+      <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-body"><div class="top-row"><h4>Helado de Chocolate con Chile</h4><span class="price">$125</span></div>
+      <p class="desc">Helado artesanal de chocolate 70% cacao con toque de chile de árbol, brownie tibio y salsa de chocolate.</p>
+      <div class="tags"><span class="tag">🍫 Chocolate</span><span class="tag">🌶️ Picante dulce</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="kcal">🔥 340 kcal</span><span style="font-size:12px;color:#A99E8E">120g • 4 min</span></div>
+      <button class="btn-add" onclick="agregar('Helado Chocolate Chile',125)">+ Agregar al pedido</button></div>
+    </div>
+  </div>
+
+  <!-- BEBIDAS -->
+  <div class="cat-title" data-cat="bebida"><h3>Bebidas</h3><span>Para acompañar</span></div>
+  <div class="grid">
+    <div class="card" data-cat="bebida">
+      <img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-body"><div class="top-row"><h4>Agua de Horchata Ahumada</h4><span class="price">$85</span></div>
+      <p class="desc">Horchata de arroz con canela, leche condensada y un toque ahumado. Servida con hielo y canela en polvo.</p>
+      <div class="tags"><span class="tag">Sin alcohol</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="kcal">🔥 180 kcal</span><span style="font-size:12px;color:#A99E8E">400ml</span></div>
+      <button class="btn-add" onclick="agregar('Horchata Ahumada',85)">+ Agregar al pedido</button></div>
+    </div>
+    <div class="card" data-cat="bebida">
+      <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?q=80&w=1200&auto=format&fit=crop">
+      <div class="card-body"><div class="top-row"><h4>Margarita de Mango</h4><span class="price">$165</span></div>
+      <p class="desc">Tequila blanco, mango natural, jugo de limón, triple sec y escarchado de sal con chile Tajín. La favorita.</p>
+      <div class="tags"><span class="tag">🍹 Con alcohol</span><span class="tag">+18</span></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><span class="kcal">🔥 210 kcal</span><span style="font-size:12px;color:#A99E8E">350ml</span></div>
+      <button class="btn-add" onclick="agregar('Margarita Mango',165)">+ Agregar al pedido</button></div>
+    </div>
+  </div>
+
+  <div class="personal-msg" id="mensajePersonal">👋 Bienvenido a <b>Casa Brasa</b>. Elige lo que se te antoje y agrégalo a tu pedido.</div>
+</main>
+
+<div id="carrito" onclick="pedir()">🛒 Ver mi pedido • <span id="totalCarrito">$0</span></div>
+
+<footer>© 2026 Casa Brasa — Roma Norte, CDMX • Tel: 5510448550 • josue.e.gonzalez14@gmail.com</footer>
+
+<script>
+let nombreCliente = "";
+let pedido = [];
+let total = 0;
+
+function entrar(){
+  let n = document.getElementById('inputNombre').value.trim();
+  if(!n){ alert('Dime tu nombre para atenderte mejor 😊'); return; }
+  nombreCliente = n.charAt(0).toUpperCase() + n.slice(1);
+  document.getElementById('modal').style.display='none';
+  document.getElementById('nombreNav').textContent = nombreCliente;
+  document.getElementById('nombreHero').textContent = nombreCliente;
+  document.getElementById('saludoHero').textContent = '✨ Bienvenido, ' + nombreCliente;
+  document.getElementById('textoHero').textContent = nombreCliente + ', tenemos 12 platillos hechos al carbón para ti. Elige a gusto, aquí te atendemos como te mereces.';
+  document.getElementById('msgEntrada').textContent = nombreCliente + ', para empezar bien';
+  document.getElementById('msgFuerte').textContent = nombreCliente + ', los consentidos de la casa';
+  document.getElementById('mensajePersonal').innerHTML = '👋 <b>' + nombreCliente + '</b>, gracias por visitarnos. Cuando termines de elegir, dale a <b>Ver mi pedido</b> y te lo mandamos por WhatsApp.';
+}
+
+function filtrar(cat, btn){
+  document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.card').forEach(c=>{
+    c.style.display = (cat==='todos' || c.dataset.cat===cat) ? 'block' : 'none';
+  });
+  document.querySelectorAll('.cat-title').forEach(t=>{
+    t.style.display = (cat==='todos' || t.dataset.cat===cat) ? 'flex' : 'none';
+  });
+}
+
+function agregar(nombre, precio){
+  pedido.push(nombre);
+  total += precio;
+  document.getElementById('totalCarrito').textContent = '$' + total;
+  document.getElementById('carrito').style.display = 'block';
+  document.getElementById('mensajePersonal').innerHTML = '✅ <b>' + (nombreCliente || 'Amigo') + '</b>, agregaste <b>' + nombre + '</b>. ¡Buena elección! Sigue eligiendo o ve a tu pedido.';
+}
+
+function pedir(){
+  if(!nombreCliente) nombreCliente = 'Cliente';
+  let lista = pedido.join('%0A- ');
+  let msg = `Hola Casa Brasa! Soy ${nombreCliente}, quiero pedir:%0A%0A- ${lista}%0A%0A💰 Total: $${total} MXN%0A%0A¿Me confirmas mi pedido?`;
+  window.open('https://wa.me/5215510448550?text=' + msg, '_blank');
+}
+</script>
+</body>
+</html>
